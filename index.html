@@ -39,7 +39,7 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 <div class="top"><span class="brand">寶哥・物業管理 AI 工具手冊</span><a class="ig" href="https://www.instagram.com/bensonhsu0205/" target="_blank" rel="noopener">@bensonhsu0205</a></div>
 <h1><span>物業管理 AI 工具手冊</span></h1>
 <div class="hero"><p class="lead">每一集一個 AI 工具，從開通到上手，詳細操作都放這裡。可以勾選、一鍵複製、存成 PDF，要用的時候照著貼。</p><img class="av" src="assets/avatar-laptop.png" alt="寶哥"></div>
-<div class="stats"><div class="stat"><b id="n-all">0</b><small>篇筆記</small></div><div class="stat"><b id="n-last">-</b><small>最新一集</small></div></div>
+<div class="stats"><div class="stat"><b id="n-all">0</b><small>篇筆記</small></div><div class="stat"><b id="n-last">-</b><small>最新一集</small></div><div class="stat"><b id="n-total">-</b><small>總看過人次</small></div></div>
 <div class="cards" id="cards"></div>
 <div class="soon">下一集陸續上架中，IG 追蹤 @bensonhsu0205 不錯過</div>
 <footer>內容為工具使用整理，價格與功能請以官方說明為準。<br>© 寶哥 @bensonhsu0205</footer>
@@ -53,8 +53,8 @@ var NOTES=[
 ];
 var box=document.getElementById("cards");
 box.innerHTML=NOTES.map(function(n){
- return '<a class="card ai" href="'+n.path+'"><div class="row"><span class="pill ai">'+(n.vol||'')+'</span><span class="vol">'+n.date+'</span></div><h2>'+n.title+'</h2><p>'+n.desc+'</p><div class="go">打開筆記 →</div></a>';
+ return '<a class="card ai" href="'+n.path+'"><div class="row"><span class="pill ai">'+(n.vol||'')+'</span><span class="vol">'+n.date+'</span><span class="vol vw" data-p="'+n.path+'"></span></div><h2>'+n.title+'</h2><p>'+n.desc+'</p><div class="go">打開筆記 →</div></a>';
 }).join("");
 document.getElementById("n-all").textContent=NOTES.length;
 document.getElementById("n-last").textContent=NOTES[0].vol;
-</script></body></html>
+</script><script src="assets/counter.js"></script></body></html>
