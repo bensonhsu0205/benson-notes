@@ -1,6 +1,6 @@
 /* 點擊人數：用 GoatCounter（免費）。CODE 填你註冊的站名，例如 "benson"；留空就完全不動作。 */
 (function(){
-var CODE='';
+var CODE='bensonhsu';
 if(!CODE)return;
 var base='https://'+CODE+'.goatcounter.com';
 function num(t){return parseInt(String(t).replace(/[^\d]/g,''),10)||0}
