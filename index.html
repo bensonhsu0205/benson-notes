@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>寶哥說物業管理小常識｜筆記資料庫</title>
+<title>物業管理 AI 工具手冊｜詳細操作筆記</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -8,7 +8,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1
 .circle{position:fixed;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:rgba(242,210,122,.5);pointer-events:none}
 .wrap{max-width:720px;margin:0 auto;padding:0 20px 48px;position:relative}
 .top{padding:22px 0 0;display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:900;font-size:15px;letter-spacing:1px;color:var(--pm)}
+.brand{font-weight:900;font-size:15px;letter-spacing:1px;color:var(--ai)}
 .ig{font-size:14px;color:var(--dim);text-decoration:none;font-weight:700}
 h1{font-size:40px;line-height:1.3;font-weight:900;margin:34px 0 10px}
 h1 span{background:linear-gradient(transparent 58%,var(--aih) 58%)}
@@ -36,33 +36,23 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 </style></head><body>
 <div class="circle"></div>
 <div class="wrap">
-<div class="top"><span class="brand">寶哥說物業管理小常識</span><a class="ig" href="https://www.instagram.com/bensonhsu0205/" target="_blank" rel="noopener">@bensonhsu0205</a></div>
-<h1>貼文看不夠？<br><span>完整筆記</span>在這</h1>
-<p class="lead">IG 提到的工具、方法，詳細操作都放這裡。可以勾選、一鍵複製、存成 PDF，要用的時候照著貼。</p>
-<div class="stats"><div class="stat"><b id="n-all">0</b><small>篇筆記</small></div><div class="stat"><b id="n-ai">0</b><small>AI 工具手冊</small></div><div class="stat"><b id="n-pm">0</b><small>物業社區小常識</small></div></div>
-<div class="tabs"><button class="tab on" data-f="all">全部</button><button class="tab" data-f="ai">AI 工具手冊</button><button class="tab" data-f="pm">物業社區小常識</button></div>
+<div class="top"><span class="brand">寶哥・物業管理 AI 工具手冊</span><a class="ig" href="https://www.instagram.com/bensonhsu0205/" target="_blank" rel="noopener">@bensonhsu0205</a></div>
+<h1>物業管理<br><span>AI 工具手冊</span></h1>
+<p class="lead">每一集一個 AI 工具，從開通到上手，詳細操作都放這裡。可以勾選、一鍵複製、存成 PDF，要用的時候照著貼。</p>
+<div class="stats"><div class="stat"><b id="n-all">0</b><small>篇筆記</small></div><div class="stat"><b id="n-last">-</b><small>最新一集</small></div></div>
 <div class="cards" id="cards"></div>
-<div class="empty" id="empty">這個欄目還沒有筆記，之後會陸續上架。</div>
-<div class="soon">更多筆記陸續上架中，IG 追蹤 @bensonhsu0205 不錯過</div>
-<footer>內容為一般性知識與工具使用整理，實際情況請以官方說明與各社區規約、相關法規為準，不構成法律或專業意見。<br>© 寶哥說物業管理小常識</footer>
+<div class="soon">下一集陸續上架中，IG 追蹤 @bensonhsu0205 不錯過</div>
+<footer>內容為工具使用整理，價格與功能請以官方說明為準。<br>© 寶哥 @bensonhsu0205</footer>
 </div>
 <script>
-/* 新增筆記：在最上面加一筆即可（新的放前面）。type: "ai" = AI 工具手冊（金）, "pm" = 物業社區小常識（綠） */
+/* 新增一集：在最上面加一筆即可（新的放前面） */
 var NOTES=[
  {type:"ai",vol:"Vol.3",title:"Claude Duet 詳細操作筆記",desc:"交辦完先去忙：開通步驟、7 組可直接複製的指令、物業人使用守則、檢查清單。",path:"duet/",date:"2026-12-11"}
 ];
-var box=document.getElementById("cards"),empty=document.getElementById("empty");
-function render(f){
- var list=NOTES.filter(function(n){return f==="all"||n.type===f});
- box.innerHTML=list.map(function(n){
-  var label=n.type==="ai"?"AI 工具手冊":"物業社區小常識";
-  return '<a class="card '+n.type+'" href="'+n.path+'"><div class="row"><span class="pill '+n.type+'">'+label+'</span>'+(n.vol?'<span class="vol">'+n.vol+'</span>':'')+'<span class="vol">'+n.date+'</span></div><h2>'+n.title+'</h2><p>'+n.desc+'</p><div class="go">打開筆記 →</div></a>';
- }).join("");
- empty.style.display=list.length?"none":"block";
-}
+var box=document.getElementById("cards");
+box.innerHTML=NOTES.map(function(n){
+ return '<a class="card ai" href="'+n.path+'"><div class="row"><span class="pill ai">'+(n.vol||'')+'</span><span class="vol">'+n.date+'</span></div><h2>'+n.title+'</h2><p>'+n.desc+'</p><div class="go">打開筆記 →</div></a>';
+}).join("");
 document.getElementById("n-all").textContent=NOTES.length;
-document.getElementById("n-ai").textContent=NOTES.filter(function(n){return n.type==="ai"}).length;
-document.getElementById("n-pm").textContent=NOTES.filter(function(n){return n.type==="pm"}).length;
-document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");render(b.dataset.f)}});
-render("all");
+document.getElementById("n-last").textContent=NOTES[0].vol;
 </script></body></html>
