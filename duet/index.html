@@ -55,11 +55,16 @@ details .bl{list-style:none;padding:2px 0 14px;margin:0}
 details .bl li{position:relative;padding:0 0 9px 18px;font-size:15.5px;line-height:1.75;color:var(--dim)}
 details .bl li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 details .bl li b{display:inline;color:var(--ink);font-weight:900;font-size:inherit}
+.back{display:inline-block;margin:16px 0 0;font-weight:900;font-size:15px;color:var(--acc);text-decoration:none;position:relative;z-index:1}
+.backbtn{display:block;text-align:center;margin:18px 0 6px;padding:14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:16px;text-decoration:none;position:relative;z-index:1}
+.avn{float:right;width:96px;height:auto;margin:-6px 0 0 8px;position:relative;z-index:1}
+@media print{.back,.backbtn,.avn{display:none!important}}
 </style></head><body class="ai"><div class="circle"></div><div class="wrap">
+<a class="back" href="../">← 全部筆記</a>
 <div class="top"><span class="tag">物業管理 AI 工具手冊 Vol.3</span><div class="btns"><button class="btn" id="pdf">存成 PDF</button></div></div>
 
 <h1>Claude Duet<br><span class="hl">交辦完去忙</span></h1>
-<p class="lead">開通到第一次交辦，物業版整理</p>
+<img class="avn" src="../assets/avatar-laptop.png" alt="寶哥"><p class="lead">開通到第一次交辦，物業版整理</p>
 <p class="meta">查證日期 2026-12-11｜價格與開放地區以 App 內顯示為準｜約 8 分鐘</p>
 <h2><i>01</i>一分鐘看懂</h2>
 <div class="cmp"><div class="b"><em>之前</em>開會前翻信、翻資料自己整理，LINE 群組幾百則看到眼花。</div><div class="a"><em>之後</em>資料一句話整理成一頁，LINE 長對話貼進去三句話講結論。</div></div>
@@ -114,7 +119,8 @@ details .bl li b{display:inline;color:var(--ink);font-weight:900;font-size:inher
 <label class="ck"><input type="checkbox"><div><b>已試跑「貼 LINE 對話看懂」</b><span>用指令 2，用代號。</span></div></label>
 </div>
 <div class="cta"><b>收藏起來，要用的時候照著貼</b><span>留言問寶哥｜追蹤看更多 AI 工具手冊</span></div>
-<div class="foot"><span>寶哥說物業管理小常識｜AI 工具手冊</span><b>@bensonhsu0205</b></div>
+<a class="backbtn" href="../">← 回到全部筆記</a>
+<div class="foot"><span>物業管理 AI 工具手冊</span><b>@bensonhsu0205</b></div>
 </div><script>
 (function(){
 var key='bh-'+location.pathname, st={};

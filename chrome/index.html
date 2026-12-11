@@ -55,11 +55,16 @@ details .bl{list-style:none;padding:2px 0 14px;margin:0}
 details .bl li{position:relative;padding:0 0 9px 18px;font-size:15.5px;line-height:1.75;color:var(--dim)}
 details .bl li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 details .bl li b{display:inline;color:var(--ink);font-weight:900;font-size:inherit}
+.back{display:inline-block;margin:16px 0 0;font-weight:900;font-size:15px;color:var(--acc);text-decoration:none;position:relative;z-index:1}
+.backbtn{display:block;text-align:center;margin:18px 0 6px;padding:14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:16px;text-decoration:none;position:relative;z-index:1}
+.avn{float:right;width:96px;height:auto;margin:-6px 0 0 8px;position:relative;z-index:1}
+@media print{.back,.backbtn,.avn{display:none!important}}
 </style></head><body class="ai"><div class="circle"></div><div class="wrap">
+<a class="back" href="../">← 全部筆記</a>
 <div class="top"><span class="tag">物業管理 AI 工具手冊 Vol.1</span><div class="btns"><button class="btn" id="pdf">存成 PDF</button></div></div>
 
 <h1>AI 幫你動手上網<br><span class="hl">Chrome 擴充功能</span></h1>
-<p class="lead">Claude in Chrome × ChatGPT 擴充功能，安裝到上手</p>
+<img class="avn" src="../assets/avatar-laptop.png" alt="寶哥"><p class="lead">Claude in Chrome × ChatGPT 擴充功能，安裝到上手</p>
 <p class="meta">查證日期 2026-12｜功能與方案以官方畫面為準｜約 10 分鐘</p>
 <h2><i>01</i>一分鐘看懂</h2>
 <div class="cmp"><div class="b"><em>沒裝擴充功能</em>你複製內容貼給 AI，AI 說「去點右上角」，表單一格一格自己打。</div><div class="a"><em>裝了擴充功能</em>AI 自己讀你開著的分頁、自己點、先把表單填好，你確認再送出。</div></div>
@@ -145,7 +150,8 @@ details .bl li b{display:inline;color:var(--ink);font-weight:900;font-size:inher
 <label class="ck"><input type="checkbox"><div><b>已看過 8 條紅線</b><span>個資用代號。</span></div></label>
 </div>
 <div class="cta"><b>收藏起來，要用的時候照著貼</b><span>留言問寶哥｜追蹤看更多 AI 工具手冊</span></div>
-<div class="foot"><span>寶哥說物業管理小常識｜AI 工具手冊</span><b>@bensonhsu0205</b></div>
+<a class="backbtn" href="../">← 回到全部筆記</a>
+<div class="foot"><span>物業管理 AI 工具手冊</span><b>@bensonhsu0205</b></div>
 </div><script>
 (function(){
 var key='bh-'+location.pathname, st={};
