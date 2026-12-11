@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta Muse 免費入門｜物業管理 AI 工具手冊 Vol.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#17231D;--dim:#5B6761;--bg:#F6F1E7;--line:rgba(23,35,29,.14);--sans:'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:17px;-webkit-text-size-adjust:100%}
+/* 欄目配色：只換這一組。body 加 class="pm"（綠）或 class="ai"（金） */
+.pm{--acc:#2F6B4F;--hl:#BFE0C8;--pill:#DDEBDF;--circ:rgba(191,224,200,.6)}
+.ai{--acc:#8A5D0C;--hl:#F2D27A;--pill:#F3E3B5;--circ:rgba(242,210,122,.55)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 40px;position:relative}
+.circle{position:fixed;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--circ);z-index:0;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 0;position:relative;z-index:1}
+.tag{display:inline-block;background:var(--pill);color:var(--acc);font-weight:900;font-size:16px;padding:8px 18px;border-radius:999px;letter-spacing:2px}
+.btns{display:flex;gap:8px}.btn{border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:900;font-size:14px;border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
+.btn:active{background:var(--ink);color:#fff}
+h1{font-weight:900;font-size:clamp(38px,9vw,54px);line-height:1.25;margin:26px 0 10px;position:relative;z-index:1}
+.hl{padding:0 4px;margin:0 -4px;background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%)}
+.lead{font-size:19px;font-weight:700;color:var(--dim);border-left:4px solid var(--acc);padding-left:14px;margin:8px 0 6px;position:relative;z-index:1}
+.meta{font-size:13.5px;color:var(--dim);margin-top:10px;position:relative;z-index:1}
+h2{font-weight:900;font-size:24px;color:var(--acc);margin:38px 0 14px;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+h2 i{font-style:normal;background:var(--acc);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px}
+.card{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(23,35,29,.08);padding:6px 22px;position:relative;z-index:1}
+.st{display:flex;gap:14px;padding:16px 0;border-bottom:1.5px dashed var(--line)}.st:last-child{border:0}
+.n{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.st b{font-size:18px;font-weight:900;display:block}.st span{font-size:15.5px;color:var(--dim)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.cmp div{border-radius:18px;padding:14px 16px;font-size:15.5px}.cmp .b{background:#E9E4D9;color:var(--dim)}.cmp .a{background:#fff;box-shadow:0 8px 24px rgba(23,35,29,.08)}
+.cmp em{display:block;font-style:normal;font-weight:900;font-size:13px;letter-spacing:2px;margin-bottom:4px}.cmp .a em{color:var(--acc)}
+/* 勾選清單 */
+.prog{height:10px;border-radius:99px;background:rgba(23,35,29,.1);overflow:hidden;margin:2px 0 4px}.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s}
+.pt{font-size:13.5px;color:var(--dim);text-align:right;margin-bottom:6px;font-weight:700}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1.5px dashed var(--line);cursor:pointer}.ck:last-child{border:0}
+.ck input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2.5px solid var(--acc);border-radius:7px;flex-shrink:0;margin-top:2px;display:grid;place-content:center;cursor:pointer;background:#fff}
+.ck input:checked{background:var(--acc)}.ck input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:17px;line-height:1}
+.ck b{font-size:17px;font-weight:900;display:block}.ck span{font-size:14.5px;color:var(--dim)}.ck input:checked~div b{text-decoration:line-through;opacity:.55}
+/* 一鍵複製 */
+.cp{background:var(--pill);border-radius:18px;padding:16px 18px;position:relative;z-index:1}
+.cp p{font-size:16px;line-height:1.8;font-weight:500;padding-right:4px}.cp .lab{font-size:13px;font-weight:900;color:var(--acc);letter-spacing:2px;margin-bottom:6px;display:block}
+.cp .btn{margin-top:12px;font-size:14px;background:#fff}.cp .btn.ok{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cp .rep{background:#fff;border-radius:6px;padding:0 5px;font-weight:700;color:var(--acc)}
+.warn{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1.5px dashed var(--line)}.warn:last-child{border:0}
+.ic{width:30px;height:30px;border-radius:50%;background:#D9483B;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}.ic.g{background:#2F9B6A}
+.warn b{font-weight:900;display:block;font-size:17px}.warn span{font-size:15px;color:var(--dim)}
+details{border-bottom:1.5px dashed var(--line);padding:4px 0}details:last-child{border:0}summary{cursor:pointer;font-weight:900;font-size:17px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::after{content:"＋";color:var(--acc);font-size:20px}details[open] summary::after{content:"－"}
+details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
+.shot{border:2px dashed var(--acc);border-radius:14px;padding:26px 14px;text-align:center;color:var(--acc);font-weight:700;font-size:14.5px;background:rgba(255,255,255,.5);margin:8px 0 14px}
+.ticket{border:2.5px dashed var(--acc);border-radius:18px;padding:16px 18px;text-align:center;background:#fff;position:relative;z-index:1}.ticket b{display:block;font-size:30px;letter-spacing:6px;color:var(--acc);font-weight:900}.ticket span{font-size:14px;color:var(--dim)}
+.cta{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(23,35,29,.08);padding:24px 22px;text-align:center;margin-top:40px;position:relative;z-index:1}
+.cta b{display:block;font-size:22px;font-weight:900;margin-bottom:6px;color:var(--acc)}.cta span{font-size:15px;color:var(--dim);font-weight:500}
+.foot{margin-top:28px;border-top:1.5px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);position:relative;z-index:1}.foot b{color:var(--acc);letter-spacing:2px}
+@media(max-width:480px){body{font-size:16px}.cmp{grid-template-columns:1fr}.btns .btn{padding:6px 11px}}
+@media print{@page{size:A4;margin:14mm}.circle,.btns,.cp .btn{display:none!important}body{background:#fff}.card,.cmp .a{box-shadow:none;border:1px solid var(--line)}details p{display:block}h2{break-after:avoid}.card,.cp,.cmp{break-inside:avoid}}
+</style></head><body class="ai"><div class="circle"></div><div class="wrap">
+<div class="top"><span class="tag">物業管理 AI 工具手冊 Vol.2</span><div class="btns"><button class="btn" id="pdf">存成 PDF</button></div></div>
+
+<h1>Meta Muse<br><span class="hl">免費入門</span></h1>
+<p class="lead">Meta 的個人 AI 代理，安裝、邀請碼到社區用法</p>
+<p class="meta">查證日期 2026-12-10｜功能、價格與邀請碼規則以 Muse 官方與 App 內顯示為準｜約 6 分鐘</p>
+<h2><i>01</i>一分鐘看懂</h2>
+<div class="cmp"><div class="b"><em>一般 AI 聊天機器人</em>回答問題、產生內容，在對話框裡回覆你，關掉對話就停了。</div><div class="a"><em>Muse（AI 代理）</em>替你執行多步驟任務，在雲端電腦開瀏覽器操作網頁，關掉 App 照跑，要確認時才通知你。</div></div>
+<h2><i>02</i>安裝 3 步＋領 10 億代幣</h2>
+<div class="card">
+<div class="st" style="display:block"><details open><summary>步驟 1　下載 Muse</summary><p>App Store、Google Play 搜尋「Muse」，或到官網 muse.ai。另外有 Mac 版 App 和 Chrome 擴充功能。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 2　用 Meta 帳號登入</summary><p>Facebook 或 Instagram 帳號都可以，須年滿 18 歲。建議用私人帳號，不要用社區或公司的粉專帳號。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 3　先輸入邀請碼，再交代任務</summary><p>登入後先去換邀請碼，再回聊天室像傳訊息一樣說目標。</p></details></div>
+</div>
+<div class="card"><div class="warn"><div class="ic g">✓</div><div><b>寶哥的邀請碼：P44FBL</b><span>你跟寶哥各得 10 億枚代幣，加入後 48 小時內才能換。</span></div></div></div>
+<div class="card">
+<div class="st" style="display:block"><details><summary>邀請碼怎麼填</summary><p>打開 Muse → 設定 → 一般 → 兌換邀請代碼 → 輸入 P44FBL → 送出。超過 48 小時就不能換，所以登入後先做這步。每組邀請碼有次數上限，顯示額滿就跟寶哥拿新的。換完之後，你也能在對話右上角「邀請」拿到自己的碼。</p></details></div>
+<div class="st" style="display:block"><details><summary>方案與額度</summary><p>免費版 NT$0，每週基本額度自動重置。Power 約 NT$650/月，每週 5 億代幣。Maximum 約 NT$3,300/月，每週 30 億代幣。各媒體報導價格略有出入，以 App 內顯示為準。建議先用免費版加 10 億代幣試一陣子再決定。</p></details></div>
+</div>
+<h2><i>03</i>安全設定＋使用守則</h2>
+<div class="card">
+<div class="warn"><div class="ic">1</div><div><b>權限改成「一律詢問」</b><span>設定 → 權限 → 一律詢問，Muse 做任何動作前都會先問你。</span></div></div>
+<div class="warn"><div class="ic">2</div><div><b>關掉 AI 訓練</b><span>設定 → 資料控制項 → 關掉「協助改善我們的 AI 模型」。新帳號預設是開的，關掉後也適用之前的對話。</span></div></div>
+</div>
+<div class="card">
+<div class="st" style="display:block"><details><summary>官方的安全設計</summary><p>每人一台專屬雲端電腦（Muse Secure VM），看不到你的密碼和付款資料。獨立的安全代理 Sentinel 監控對外連線。寄信、下單這類收不回來的動作，一定要你手動同意。</p></details></div>
+<div class="st" style="display:block"><details><summary>隱私要注意的 4 件事</summary><p>AI 訓練預設開啟（上面第 2 步關掉）。跟 FB、IG 放同一個帳號管理中心，資料可能跨產品合併使用。刪掉訊息不等於它忘了，要全清只能重設 Muse。提示注入仍是業界未解問題，成果要自己檢查。</p></details></div>
+<div class="st" style="display:block"><details><summary>台灣還沒開放</summary><p>代你付款、代你打電話。購物、訂票最後都要到平台自己結帳。</p></details></div>
+</div>
+<h3 style="margin:18px 0 8px">6 條使用守則：Muse 只當「生活跑腿」</h3>
+<div class="card">
+<div class="warn"><div class="ic">!</div><div><b>只用私人帳號</b><span>不用社區或公司粉專帳號登入。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>不連公司或社區信箱、行事曆、雲端硬碟</b><span></span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>不輸入住戶、員工資料</b><span>需要舉例一律用代號（A 社區、住戶 01）。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>只查公開資訊</b><span>公告、法規、電商價格。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>權限不要按「永遠允許」</b><span>一次一次核准。</span></div></div>
+<div class="warn"><div class="ic g">✓</div><div><b>採購下單、付款自己來</b><span>Muse 只負責比價整理。</span></div></div>
+</div>
+<h2><i>04</i>實戰：複製就能用</h2>
+<p class="meta" style="margin:-6px 0 12px">好指令公式：目標＋條件＋要的成果。例如「幫我比價社區除濕機（目標），日除濕 16L 以上、2 萬內、要有現貨（條件），整理成比較表給我（成果）」。</p>
+<div class="cp"><span class="lab">指令 1：盯颱風、停水停電公告</span><p id="p1">每天早上 8 點查氣象署颱風動態和台水停水公告，【台中】有影響就通知我。</p><button class="btn" data-copy="p1">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 2：備品比價採購</span><p id="p2">比較 momo、PChome、蝦皮的【監視器硬碟 4TB】價格，排除沒現貨的，做成表。</p><button class="btn" data-copy="p2">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 3：整理社區活動點子</span><p id="p3">把我 IG 收藏的【聖誕佈置】貼文，整理成社區活動企劃清單和採購清單。</p><button class="btn" data-copy="p3">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 4：「空間」做時程頁</span><p id="p4">建一個空間，列出【消防、電梯、水塔】年度保養月份，每週提醒我下個月要排的。</p><button class="btn" data-copy="p4">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 5：出差、研習盯票</span><p id="p5">【週五 18:00 台中到台北】高鐵沒票，每小時查一次，有空位就通知我。</p><button class="btn" data-copy="p5">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 6：追法規、新聞</span><p id="p6">每週整理一次跟公寓大廈管理條例修法、物業管理有關的新聞，5 點以內。</p><button class="btn" data-copy="p6">一鍵複製</button></div>
+<div style="height:12px"></div>
+<h3 style="margin:6px 0 8px">這些別交給 Muse</h3>
+<div class="card">
+<div class="warn"><div class="ic">!</div><div><b>回覆住戶、管委會的信件或訊息</b><span></span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>整理住戶名冊、管理費、財報</b><span></span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>處理合約、議約、公文</b><span></span></div></div>
+<div class="warn"><div class="ic g">✓</div><div><b>任何要登入公司系統的工作</b><span>改交給 Claude 或自己來。</span></div></div>
+</div>
+<h2><i>05</i>Muse × ChatGPT × Claude 比一比</h2>
+<div class="card">
+<div class="st" style="display:block"><details open><summary>Meta Muse</summary><p>定位：生活代辦，購物、訂位、盯票。免費起跳。在自己的雲端電腦跑，關 App 照跑，不用你的登入。台灣在地串接 momo、PChome、蝦皮、長榮、Klook 等 11 家。公司資料最要小心：預設訓練、Meta 帳號生態。</p></details></div>
+<div class="st" style="display:block"><details><summary>ChatGPT</summary><p>定位：長時間追蹤任務加產出成品。擴充功能免費能裝，常駐代理 Dots 要 Plus 以上。雲端電腦或你的 Chrome 都行。無台灣在地串接。資料風險中等，照使用守則用。</p></details></div>
+<div class="st" style="display:block"><details><summary>Claude</summary><p>定位：文件、簡報、系統等專業工作。要付費方案。你的 Chrome 或雲端都行。無台灣在地串接。</p></details></div>
+</div>
+<p class="meta"><b>30 秒決定：</b>私人跑腿、查公開資訊，用 Muse（免費、手機就能交代）。平常就習慣 ChatGPT，用 ChatGPT 擴充功能（安裝見 Vol.1）。公司文件、公告、系統，用 Claude（安裝見 Vol.1）。</p>
+<p class="meta">資料來源（2026-12-10 查證）：104 職場力〈Meta Muse 台灣怎麼用？〉、品傳媒〈Muse 與 ChatGPT、Gemini、Claude 四大 AI 助理比較〉。</p>
+<h2><i>06</i>完成檢查清單</h2>
+<div class="prog"><i id="bar"></i></div><div class="pt" id="pt"></div>
+<div class="card">
+<label class="ck"><input type="checkbox"><div><b>已下載 Muse 並用私人帳號登入</b><span>年滿 18 歲。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>登入後 48 小時內輸入邀請碼</b><span>P44FBL。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>權限改成「一律詢問」</b><span>設定 → 權限。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>已關掉「協助改善我們的 AI 模型」</b><span>設定 → 資料控制項。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>已試跑一個公開資訊指令</b><span>用指令 1 或 2。</span></div></label>
+</div>
+<div class="cta"><b>收藏起來，要用的時候照著貼</b><span>留言問寶哥｜追蹤看更多 AI 工具手冊</span></div>
+<div class="foot"><span>寶哥說物業管理小常識｜AI 工具手冊</span><b>@bensonhsu0205</b></div>
+</div><script>
+(function(){
+var key='bh-'+location.pathname, st={};
+try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+var cks=[].slice.call(document.querySelectorAll('.ck input')), bar=document.getElementById('bar'), pt=document.getElementById('pt');
+function upd(){var d=cks.filter(function(c){return c.checked}).length;if(bar){bar.style.width=(cks.length?d/cks.length*100:0)+'%'}if(pt){pt.textContent='已完成 '+d+' / '+cks.length}}
+cks.forEach(function(c,i){c.checked=!!st[i];c.addEventListener('change',function(){st[i]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()})});upd();
+[].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
+ var t=document.getElementById(b.getAttribute('data-copy')).innerText.trim();
+ function ok(){var o=b.textContent;b.textContent='已複製 ✓';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}})});
+var pb=document.getElementById('pdf');if(pb){pb.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=true});window.print()})}
+})();
+</script></body></html>

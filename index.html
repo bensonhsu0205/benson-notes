@@ -47,7 +47,9 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 <script>
 /* 新增一集：在最上面加一筆即可（新的放前面） */
 var NOTES=[
- {type:"ai",vol:"Vol.3",title:"Claude Duet 詳細操作筆記",desc:"交辦完先去忙：開通步驟、7 組可直接複製的指令、物業人使用守則、檢查清單。",path:"duet/",date:"2026-12-11"}
+ {type:"ai",vol:"Vol.3",title:"Claude Duet 詳細操作筆記",desc:"交辦完先去忙：開通步驟、7 組可直接複製的指令、物業人使用守則、檢查清單。",path:"duet/",date:"2026-12-11"},
+ {vol:"Vol.2",title:"Meta Muse 免費入門詳細筆記",desc:"免費就能用的 AI 代理：安裝 3 步、邀請碼、安全設定、6 組可複製的指令、三家比一比。",path:"muse/",date:"2026-12-10"},
+ {vol:"Vol.1",title:"AI 幫你動手上網：Chrome 擴充功能筆記",desc:"Claude in Chrome × ChatGPT 擴充功能：安裝、8 組可複製的指令、對話遙控 Chrome、8 條紅線。",path:"chrome/",date:"2026-12-06"}
 ];
 var box=document.getElementById("cards");
 box.innerHTML=NOTES.map(function(n){

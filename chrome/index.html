@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 幫你動手上網｜物業管理 AI 工具手冊 Vol.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#17231D;--dim:#5B6761;--bg:#F6F1E7;--line:rgba(23,35,29,.14);--sans:'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:17px;-webkit-text-size-adjust:100%}
+/* 欄目配色：只換這一組。body 加 class="pm"（綠）或 class="ai"（金） */
+.pm{--acc:#2F6B4F;--hl:#BFE0C8;--pill:#DDEBDF;--circ:rgba(191,224,200,.6)}
+.ai{--acc:#8A5D0C;--hl:#F2D27A;--pill:#F3E3B5;--circ:rgba(242,210,122,.55)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 40px;position:relative}
+.circle{position:fixed;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--circ);z-index:0;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 0;position:relative;z-index:1}
+.tag{display:inline-block;background:var(--pill);color:var(--acc);font-weight:900;font-size:16px;padding:8px 18px;border-radius:999px;letter-spacing:2px}
+.btns{display:flex;gap:8px}.btn{border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:900;font-size:14px;border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
+.btn:active{background:var(--ink);color:#fff}
+h1{font-weight:900;font-size:clamp(38px,9vw,54px);line-height:1.25;margin:26px 0 10px;position:relative;z-index:1}
+.hl{padding:0 4px;margin:0 -4px;background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%)}
+.lead{font-size:19px;font-weight:700;color:var(--dim);border-left:4px solid var(--acc);padding-left:14px;margin:8px 0 6px;position:relative;z-index:1}
+.meta{font-size:13.5px;color:var(--dim);margin-top:10px;position:relative;z-index:1}
+h2{font-weight:900;font-size:24px;color:var(--acc);margin:38px 0 14px;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+h2 i{font-style:normal;background:var(--acc);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px}
+.card{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(23,35,29,.08);padding:6px 22px;position:relative;z-index:1}
+.st{display:flex;gap:14px;padding:16px 0;border-bottom:1.5px dashed var(--line)}.st:last-child{border:0}
+.n{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.st b{font-size:18px;font-weight:900;display:block}.st span{font-size:15.5px;color:var(--dim)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.cmp div{border-radius:18px;padding:14px 16px;font-size:15.5px}.cmp .b{background:#E9E4D9;color:var(--dim)}.cmp .a{background:#fff;box-shadow:0 8px 24px rgba(23,35,29,.08)}
+.cmp em{display:block;font-style:normal;font-weight:900;font-size:13px;letter-spacing:2px;margin-bottom:4px}.cmp .a em{color:var(--acc)}
+/* 勾選清單 */
+.prog{height:10px;border-radius:99px;background:rgba(23,35,29,.1);overflow:hidden;margin:2px 0 4px}.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s}
+.pt{font-size:13.5px;color:var(--dim);text-align:right;margin-bottom:6px;font-weight:700}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1.5px dashed var(--line);cursor:pointer}.ck:last-child{border:0}
+.ck input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2.5px solid var(--acc);border-radius:7px;flex-shrink:0;margin-top:2px;display:grid;place-content:center;cursor:pointer;background:#fff}
+.ck input:checked{background:var(--acc)}.ck input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:17px;line-height:1}
+.ck b{font-size:17px;font-weight:900;display:block}.ck span{font-size:14.5px;color:var(--dim)}.ck input:checked~div b{text-decoration:line-through;opacity:.55}
+/* 一鍵複製 */
+.cp{background:var(--pill);border-radius:18px;padding:16px 18px;position:relative;z-index:1}
+.cp p{font-size:16px;line-height:1.8;font-weight:500;padding-right:4px}.cp .lab{font-size:13px;font-weight:900;color:var(--acc);letter-spacing:2px;margin-bottom:6px;display:block}
+.cp .btn{margin-top:12px;font-size:14px;background:#fff}.cp .btn.ok{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cp .rep{background:#fff;border-radius:6px;padding:0 5px;font-weight:700;color:var(--acc)}
+.warn{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1.5px dashed var(--line)}.warn:last-child{border:0}
+.ic{width:30px;height:30px;border-radius:50%;background:#D9483B;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}.ic.g{background:#2F9B6A}
+.warn b{font-weight:900;display:block;font-size:17px}.warn span{font-size:15px;color:var(--dim)}
+details{border-bottom:1.5px dashed var(--line);padding:4px 0}details:last-child{border:0}summary{cursor:pointer;font-weight:900;font-size:17px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::after{content:"＋";color:var(--acc);font-size:20px}details[open] summary::after{content:"－"}
+details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
+.shot{border:2px dashed var(--acc);border-radius:14px;padding:26px 14px;text-align:center;color:var(--acc);font-weight:700;font-size:14.5px;background:rgba(255,255,255,.5);margin:8px 0 14px}
+.ticket{border:2.5px dashed var(--acc);border-radius:18px;padding:16px 18px;text-align:center;background:#fff;position:relative;z-index:1}.ticket b{display:block;font-size:30px;letter-spacing:6px;color:var(--acc);font-weight:900}.ticket span{font-size:14px;color:var(--dim)}
+.cta{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(23,35,29,.08);padding:24px 22px;text-align:center;margin-top:40px;position:relative;z-index:1}
+.cta b{display:block;font-size:22px;font-weight:900;margin-bottom:6px;color:var(--acc)}.cta span{font-size:15px;color:var(--dim);font-weight:500}
+.foot{margin-top:28px;border-top:1.5px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);position:relative;z-index:1}.foot b{color:var(--acc);letter-spacing:2px}
+@media(max-width:480px){body{font-size:16px}.cmp{grid-template-columns:1fr}.btns .btn{padding:6px 11px}}
+@media print{@page{size:A4;margin:14mm}.circle,.btns,.cp .btn{display:none!important}body{background:#fff}.card,.cmp .a{box-shadow:none;border:1px solid var(--line)}details p{display:block}h2{break-after:avoid}.card,.cp,.cmp{break-inside:avoid}}
+</style></head><body class="ai"><div class="circle"></div><div class="wrap">
+<div class="top"><span class="tag">物業管理 AI 工具手冊 Vol.1</span><div class="btns"><button class="btn" id="pdf">存成 PDF</button></div></div>
+
+<h1>AI 幫你動手上網<br><span class="hl">Chrome 擴充功能</span></h1>
+<p class="lead">Claude in Chrome × ChatGPT 擴充功能，安裝到上手</p>
+<p class="meta">查證日期 2026-12｜功能與方案以官方畫面為準｜約 10 分鐘</p>
+<h2><i>01</i>一分鐘看懂</h2>
+<div class="cmp"><div class="b"><em>沒裝擴充功能</em>你複製內容貼給 AI，AI 說「去點右上角」，表單一格一格自己打。</div><div class="a"><em>裝了擴充功能</em>AI 自己讀你開著的分頁、自己點、先把表單填好，你確認再送出。</div></div>
+<h2><i>02</i>兩套工具比一比</h2>
+<div class="card">
+<details open><summary>Claude in Chrome（Anthropic）</summary><p>免費版不能用，要 Pro、Max、Ultra、Team 或 Enterprise。只支援 Google Chrome。能點按鈕、打字、填表、開分頁。優點：安全把關嚴格，可存「捷徑」、設排程自動跑，還能跟 Claude 桌面版串接。適合已有 Claude 付費帳號、想讓 AI 做重複性工作的人。</p></details>
+<details><summary>ChatGPT 擴充功能（OpenAI）</summary><p>免費也能安裝。電腦版 Chrome、Edge、Brave、Opera、Vivaldi 都能裝。動手要切到 Work 模式，免費版有沒有，看你畫面有沒有 Work 選項。優點：門檻低、瀏覽器選擇多，平常用 ChatGPT 的人上手最快。適合想先免費體驗、臨時查資料做摘要的人。</p></details>
+<details><summary>30 秒決定裝哪一個</summary><p>有 Claude 付費帳號，裝 Claude in Chrome。沒有或平常用 ChatGPT，裝 ChatGPT 擴充功能。兩個都裝也可以，彼此不衝突。</p></details>
+<details><summary>安裝前先做三件事</summary><p>1. 用電腦版 Chrome（Windows、Mac 都行，手機不支援）。2. 更新到最新版：右上角「⋮」→ 說明 → 關於 Google Chrome。3. 開一個練習用設定檔：右上角大頭貼 → 新增，用不重要的 Gmail 登入練習。</p></details>
+</div>
+<h2><i>03</i>Claude in Chrome 安裝（約 5 分鐘）</h2>
+<div class="card">
+<div class="st" style="display:block"><details open><summary>步驟 1　從 Chrome 線上應用程式商店安裝</summary><p>搜尋「Claude」，確認開發者是 Anthropic（名字很像的多半是第三方），點「加到 Chrome」。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 2　登入帳號、釘選到工具列</summary><p>用自己的 Claude 帳號登入，點網址列右邊的拼圖圖示，在 Claude 旁按圖釘，照提示允許權限。權限看起來很多，是因為它要幫你點擊、打字、開分頁。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 3　選權限模式（最重要）</summary><p>點工具列的 Claude 圖示打開側邊欄，輸入框旁邊切換模式。手動核准：每個動作都先問你，新手從這個開始。自動核准（預設）：Claude 自己審查，必要時才問你，用熟了再切換。跳過所有核准：完全不停、也不檢查，不要用。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 4　丟第一個任務</summary><p>打開一篇長文章，先從「只讀、不動手」的任務開始練習，用下面指令 1。</p></details></div>
+<div class="st" style="display:block"><details><summary>進階小技巧</summary><p>好用的指令存成「捷徑」，之後在輸入框打「/」就叫得出來。側邊欄右上角的時鐘圖示，可以把捷徑設成每天或每週自動執行。</p></details></div>
+</div>
+<h2><i>04</i>ChatGPT 擴充功能安裝</h2>
+<div class="card">
+<div class="st" style="display:block"><details><summary>步驟 1　認明開發者 OpenAI</summary><p>在 Chrome 線上應用程式商店搜尋「ChatGPT」。這一步最容易裝錯，搜尋結果一大堆是第三方做的。開發者不是 OpenAI 就不要裝。確認後按「加到 Chrome」，看完權限再按「新增擴充功能」。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 2　登入、打開側邊聊天</summary><p>登入自己的 ChatGPT 帳號，一樣用拼圖 → 圖釘固定到工具列。在任何網頁點 ChatGPT 圖示，旁邊就會打開聊天視窗，可以直接問「這一頁在講什麼」。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 3　認識兩種模式</summary><p>Chat 聊天：讀你開著的分頁回答問題，例如一次比較三個分頁，只讀不動手。Work 動手做：在分頁裡填表單、下載檔案、整理分頁。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 4　用「@Chrome」指定分頁</summary><p>在 chatgpt.com 對話框輸入 @Chrome，就能指定它讀哪個分頁。第一次會跳出存取許可，看清楚是哪個帳號、哪個網站再允許。</p></details></div>
+<div class="st" style="display:block"><details><summary>別再找 ChatGPT Atlas</summary><p>OpenAI 的獨立 AI 瀏覽器 Atlas 已在 2026 年 8 月停止服務，網路上教下載 Atlas 的文章都過時了，請改用這個擴充功能。</p></details></div>
+</div>
+<h2><i>05</i>實戰：8 種工作情境，複製就能用</h2>
+<p class="meta" style="margin:-6px 0 12px">把【　】裡的字換成你的實際狀況，兩套工具都適用。</p>
+<div class="cp"><span class="lab">指令 1：查法規、函釋（先打開全國法規資料庫）</span><p id="p1">在這一頁找公寓大廈管理條例跟【寵物】有關的條文，用白話解釋給住戶看。</p><button class="btn" data-copy="p1">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 2：颱風、停水停電（先打開氣象署、自來水或台電公告頁）</span><p id="p2">根據這一頁的颱風資訊，幫我寫一則給住戶的防颱提醒，200 字以內。</p><button class="btn" data-copy="p2">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 3：廠商資料比較（打開幾個廠商官網，只讀不聯絡）</span><p id="p3">比較這三個分頁的【監視器】廠商，整理成表格：品牌、保固、服務範圍。</p><button class="btn" data-copy="p3">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 4：整理表單回覆（打開 Google 表單回覆頁）</span><p id="p4">幫我統計這份住戶意見調查，列出前三大意見和各自人數。</p><button class="btn" data-copy="p4">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 5：長篇資料摘要（打開判決、新聞或公文）</span><p id="p5">用 5 點整理這篇判決跟社區管理有關的重點。</p><button class="btn" data-copy="p5">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 6：線上申請表預填（打開政府或廠商的線上表單）</span><p id="p6">用以下資料幫我填這份表單，填完先不要送出，讓我檢查：【資料】</p><button class="btn" data-copy="p6">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 7：公告、LINE 訊息草稿（打開參考文章）</span><p id="p7">參考這篇文章，幫我寫一則【電梯保養】公告，語氣親切、條列重點。</p><button class="btn" data-copy="p7">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">指令 8：管委會開會準備（打開相關法規、廠商或新聞）</span><p id="p8">把這兩個分頁的內容，整理成管委會報告用的三個重點。</p><button class="btn" data-copy="p8">一鍵複製</button></div>
+<div style="height:12px"></div>
+<p class="meta">Claude in Chrome 最擅長重複性工作，例如存成捷徑、設排程，每天早上自動整理氣象署天氣特報。ChatGPT 擴充功能最擅長臨時查資料、快速摘要，免費就能先體驗。</p>
+<h2><i>06</i>進階：從 Claude 對話遙控 Chrome</h2>
+<p class="meta" style="margin:-6px 0 12px">前面是在 Chrome 側邊欄聊天。這一段是在 Claude App 對話裡交代一句，Chrome 自己開網頁去做、做完回報。</p>
+<div class="card">
+<div class="st" style="display:block"><details open><summary>運作流程</summary><p>你在對話交代（網頁、桌面、手機 App 都行）→ 電腦上的 Claude 桌面版接手 → Chrome 另開彩色分頁群組自己跑，跟你的分頁分開 → 整理好結果回到你的對話。</p></details></div>
+<div class="st" style="display:block"><details><summary>設定 1　打開設定</summary><p>Claude 桌面版 → 左下角姓名縮寫 → 設定。</p></details></div>
+<div class="st" style="display:block"><details><summary>設定 2　找到連接器</summary><p>點「自訂 Customize」→「連接器 Connectors」。</p></details></div>
+<div class="st" style="display:block"><details><summary>設定 3　打開 Claude in Chrome</summary><p>清單找到它 → 按「Configure」→ 把開關打開。還沒裝擴充功能會提示你下載。</p></details></div>
+<div class="st" style="display:block"><details><summary>設定 4　每個對話手動打開</summary><p>預設是關的。要用的那個對話，從連接器選單把 Claude in Chrome 勾起來。</p></details></div>
+<div class="st" style="display:block"><details><summary>要注意的三件事</summary><p>Claude 桌面版要連線中、Chrome 也要開著。第一次到某個網站，會先問你要不要允許。登入、付款、送出仍由你本人來。</p></details></div>
+</div>
+<p class="meta">試試這句：「幫我去氣象署查颱風動態，整理成給住戶的防颱公告」。</p>
+<h2><i>07</i>使用紅線（8 條）</h2>
+<div class="card">
+<div class="warn"><div class="ic">!</div><div><b>個資不貼給 AI</b><span>住戶、員工的姓名、電話、車牌、戶號，改用代號（A 社區、住戶 01）。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>密碼、驗證碼自己輸入</b><span>不貼進聊天框，不叫 AI 登入。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>付款、轉帳、刪除一律本人操作</b><span>AI 用的是你登入的帳號。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>送出前自己檢查</b><span>表單、訊息、公告由你確認再按送出。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>AI 不代表公司發言</b><span>回覆管委會、住戶、廠商，AI 只寫草稿。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>小心網頁裡藏的指令</b><span>AI 突然做你沒交代的事，馬上按停止。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>練習期用練習設定檔</b><span>官方帳號、網銀分頁不要開著。</span></div></div>
+<div class="warn"><div class="ic g">✓</div><div><b>只裝官方版本</b><span>其他擴充功能安裝前先問主管。</span></div></div>
+</div>
+<h2><i>08</i>常見卡關</h2>
+<div class="card">
+<details><summary>Claude 裝好了卻不能用？</summary><p>多半是免費版不支援。也確認用的是 Google Chrome，不是 Edge。</p></details>
+<details><summary>裝到假的 ChatGPT 擴充功能？</summary><p>拼圖 → 管理擴充功能，找到開發者不是 OpenAI 的，按「移除」。</p></details>
+<details><summary>AI 做到一半停下來問我？</summary><p>正常的保護設計。密碼、付款、刪除、授權都要本人確認。</p></details>
+<details><summary>電腦關機，AI 還會繼續做嗎？</summary><p>不會。擴充功能在你電腦上跑，Chrome 要開著。</p></details>
+<details><summary>兩個都要裝嗎？</summary><p>不用。先選一個用熟，再看需要加裝。</p></details>
+</div>
+<h2><i>09</i>完成檢查清單</h2>
+<div class="prog"><i id="bar"></i></div><div class="pt" id="pt"></div>
+<div class="card">
+<label class="ck"><input type="checkbox"><div><b>已建練習用 Chrome 設定檔</b><span>不用正式帳號練習。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>已依帳號裝好一套工具</b><span>認明官方開發者。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>權限選「每一步都問我」</b><span>新手模式。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>已試跑指令：5 點整理這一頁</b><span>只讀任務。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>已看過 8 條紅線</b><span>個資用代號。</span></div></label>
+</div>
+<div class="cta"><b>收藏起來，要用的時候照著貼</b><span>留言問寶哥｜追蹤看更多 AI 工具手冊</span></div>
+<div class="foot"><span>寶哥說物業管理小常識｜AI 工具手冊</span><b>@bensonhsu0205</b></div>
+</div><script>
+(function(){
+var key='bh-'+location.pathname, st={};
+try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+var cks=[].slice.call(document.querySelectorAll('.ck input')), bar=document.getElementById('bar'), pt=document.getElementById('pt');
+function upd(){var d=cks.filter(function(c){return c.checked}).length;if(bar){bar.style.width=(cks.length?d/cks.length*100:0)+'%'}if(pt){pt.textContent='已完成 '+d+' / '+cks.length}}
+cks.forEach(function(c,i){c.checked=!!st[i];c.addEventListener('change',function(){st[i]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()})});upd();
+[].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
+ var t=document.getElementById(b.getAttribute('data-copy')).innerText.trim();
+ function ok(){var o=b.textContent;b.textContent='已複製 ✓';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}})});
+var pb=document.getElementById('pdf');if(pb){pb.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=true});window.print()})}
+})();
+</script></body></html>
