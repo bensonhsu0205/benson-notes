@@ -45,12 +45,16 @@ h2 i{font-style:normal;background:var(--acc);color:#fff;border-radius:8px;font-s
 details{border-bottom:1.5px dashed var(--line);padding:4px 0}details:last-child{border:0}summary{cursor:pointer;font-weight:900;font-size:17px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::after{content:"＋";color:var(--acc);font-size:20px}details[open] summary::after{content:"－"}
 details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
 .shot{border:2px dashed var(--acc);border-radius:14px;padding:26px 14px;text-align:center;color:var(--acc);font-weight:700;font-size:14.5px;background:rgba(255,255,255,.5);margin:8px 0 14px}
-.ticket{border:2.5px dashed var(--acc);border-radius:18px;padding:16px 18px;text-align:center;background:#fff;position:relative;z-index:1}.ticket b{display:block;font-size:30px;letter-spacing:6px;color:var(--acc);font-weight:900}.ticket span{font-size:14px;color:var(--dim)}
+.ticket{border:2.5px dashed var(--acc);border-radius:18px;padding:16px 18px;text-align:center;background:#fff;position:relative;z-index:1}.ticket b{display:block;font-size:30px;letter-spacing:6px;color:var(--acc);font-weight:900;font-size:inherit}.ticket span{font-size:14px;color:var(--dim)}
 .cta{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(23,35,29,.08);padding:24px 22px;text-align:center;margin-top:40px;position:relative;z-index:1}
 .cta b{display:block;font-size:22px;font-weight:900;margin-bottom:6px;color:var(--acc)}.cta span{font-size:15px;color:var(--dim);font-weight:500}
 .foot{margin-top:28px;border-top:1.5px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);position:relative;z-index:1}.foot b{color:var(--acc);letter-spacing:2px}
 @media(max-width:480px){body{font-size:16px}.cmp{grid-template-columns:1fr}.btns .btn{padding:6px 11px}}
 @media print{@page{size:A4;margin:14mm}.circle,.btns,.cp .btn{display:none!important}body{background:#fff}.card,.cmp .a{box-shadow:none;border:1px solid var(--line)}details p{display:block}h2{break-after:avoid}.card,.cp,.cmp{break-inside:avoid}}
+details .bl{list-style:none;padding:2px 0 14px;margin:0}
+details .bl li{position:relative;padding:0 0 9px 18px;font-size:15.5px;line-height:1.75;color:var(--dim)}
+details .bl li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+details .bl li b{display:inline;color:var(--ink);font-weight:900;font-size:inherit}
 </style></head><body class="ai"><div class="circle"></div><div class="wrap">
 <div class="top"><span class="tag">物業管理 AI 工具手冊 Vol.2</span><div class="btns"><button class="btn" id="pdf">存成 PDF</button></div></div>
 
@@ -61,14 +65,14 @@ details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
 <div class="cmp"><div class="b"><em>一般 AI 聊天機器人</em>回答問題、產生內容，在對話框裡回覆你，關掉對話就停了。</div><div class="a"><em>Muse（AI 代理）</em>替你執行多步驟任務，在雲端電腦開瀏覽器操作網頁，關掉 App 照跑，要確認時才通知你。</div></div>
 <h2><i>02</i>安裝 3 步＋領 10 億代幣</h2>
 <div class="card">
-<div class="st" style="display:block"><details open><summary>步驟 1　下載 Muse</summary><p>App Store、Google Play 搜尋「Muse」，或到官網 muse.ai。另外有 Mac 版 App 和 Chrome 擴充功能。</p></details></div>
-<div class="st" style="display:block"><details><summary>步驟 2　用 Meta 帳號登入</summary><p>Facebook 或 Instagram 帳號都可以，須年滿 18 歲。建議用私人帳號，不要用社區或公司的粉專帳號。</p></details></div>
+<div class="st" style="display:block"><details open><summary>步驟 1　下載 Muse</summary><ul class="bl"><li>App Store、Google Play 搜尋「Muse」，或到官網 muse.ai。</li><li>另外有 Mac 版 App 和 Chrome 擴充功能。</li></ul></details></div>
+<div class="st" style="display:block"><details><summary>步驟 2　用 Meta 帳號登入</summary><ul class="bl"><li>Facebook 或 Instagram 帳號都可以，須年滿 18 歲。</li><li>建議用私人帳號，不要用社區或公司的粉專帳號。</li></ul></details></div>
 <div class="st" style="display:block"><details><summary>步驟 3　先輸入邀請碼，再交代任務</summary><p>登入後先去換邀請碼，再回聊天室像傳訊息一樣說目標。</p></details></div>
 </div>
 <div class="card"><div class="warn"><div class="ic g">✓</div><div><b>寶哥的邀請碼：P44FBL</b><span>你跟寶哥各得 10 億枚代幣，加入後 48 小時內才能換。</span></div></div></div>
 <div class="card">
-<div class="st" style="display:block"><details><summary>邀請碼怎麼填</summary><p>打開 Muse → 設定 → 一般 → 兌換邀請代碼 → 輸入 P44FBL → 送出。超過 48 小時就不能換，所以登入後先做這步。每組邀請碼有次數上限，顯示額滿就跟寶哥拿新的。換完之後，你也能在對話右上角「邀請」拿到自己的碼。</p></details></div>
-<div class="st" style="display:block"><details><summary>方案與額度</summary><p>免費版 NT$0，每週基本額度自動重置。Power 約 NT$650/月，每週 5 億代幣。Maximum 約 NT$3,300/月，每週 30 億代幣。各媒體報導價格略有出入，以 App 內顯示為準。建議先用免費版加 10 億代幣試一陣子再決定。</p></details></div>
+<div class="st" style="display:block"><details><summary>邀請碼怎麼填</summary><ul class="bl"><li>打開 Muse → 設定 → 一般 → 兌換邀請代碼 → 輸入 P44FBL → 送出。</li><li>超過 48 小時就不能換，所以登入後先做這步。</li><li>每組邀請碼有次數上限，顯示額滿就跟寶哥拿新的。</li><li>換完之後，你也能在對話右上角「邀請」拿到自己的碼。</li></ul></details></div>
+<div class="st" style="display:block"><details><summary>方案與額度</summary><ul class="bl"><li>免費版 NT$0，每週基本額度自動重置。</li><li>Power 約 NT$650/月，每週 5 億代幣。</li><li>Maximum 約 NT$3,300/月，每週 30 億代幣。</li><li>各媒體報導價格略有出入，以 App 內顯示為準。</li><li>建議先用免費版加 10 億代幣試一陣子再決定。</li></ul></details></div>
 </div>
 <h2><i>03</i>安全設定＋使用守則</h2>
 <div class="card">
@@ -76,9 +80,9 @@ details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
 <div class="warn"><div class="ic">2</div><div><b>關掉 AI 訓練</b><span>設定 → 資料控制項 → 關掉「協助改善我們的 AI 模型」。新帳號預設是開的，關掉後也適用之前的對話。</span></div></div>
 </div>
 <div class="card">
-<div class="st" style="display:block"><details><summary>官方的安全設計</summary><p>每人一台專屬雲端電腦（Muse Secure VM），看不到你的密碼和付款資料。獨立的安全代理 Sentinel 監控對外連線。寄信、下單這類收不回來的動作，一定要你手動同意。</p></details></div>
-<div class="st" style="display:block"><details><summary>隱私要注意的 4 件事</summary><p>AI 訓練預設開啟（上面第 2 步關掉）。跟 FB、IG 放同一個帳號管理中心，資料可能跨產品合併使用。刪掉訊息不等於它忘了，要全清只能重設 Muse。提示注入仍是業界未解問題，成果要自己檢查。</p></details></div>
-<div class="st" style="display:block"><details><summary>台灣還沒開放</summary><p>代你付款、代你打電話。購物、訂票最後都要到平台自己結帳。</p></details></div>
+<div class="st" style="display:block"><details><summary>官方的安全設計</summary><ul class="bl"><li>每人一台專屬雲端電腦（Muse Secure VM），看不到你的密碼和付款資料。</li><li>獨立的安全代理 Sentinel 監控對外連線。</li><li>寄信、下單這類收不回來的動作，一定要你手動同意。</li></ul></details></div>
+<div class="st" style="display:block"><details><summary>隱私要注意的 4 件事</summary><ul class="bl"><li>AI 訓練預設開啟（上面第 2 步關掉）。</li><li>跟 FB、IG 放同一個帳號管理中心，資料可能跨產品合併使用。</li><li>刪掉訊息不等於它忘了，要全清只能重設 Muse。</li><li>提示注入仍是業界未解問題，成果要自己檢查。</li></ul></details></div>
+<div class="st" style="display:block"><details><summary>台灣還沒開放</summary><ul class="bl"><li>代你付款、代你打電話。</li><li>購物、訂票最後都要到平台自己結帳。</li></ul></details></div>
 </div>
 <h3 style="margin:18px 0 8px">6 條使用守則：Muse 只當「生活跑腿」</h3>
 <div class="card">
@@ -112,9 +116,9 @@ details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
 </div>
 <h2><i>05</i>Muse × ChatGPT × Claude 比一比</h2>
 <div class="card">
-<div class="st" style="display:block"><details open><summary>Meta Muse</summary><p>定位：生活代辦，購物、訂位、盯票。免費起跳。在自己的雲端電腦跑，關 App 照跑，不用你的登入。台灣在地串接 momo、PChome、蝦皮、長榮、Klook 等 11 家。公司資料最要小心：預設訓練、Meta 帳號生態。</p></details></div>
-<div class="st" style="display:block"><details><summary>ChatGPT</summary><p>定位：長時間追蹤任務加產出成品。擴充功能免費能裝，常駐代理 Dots 要 Plus 以上。雲端電腦或你的 Chrome 都行。無台灣在地串接。資料風險中等，照使用守則用。</p></details></div>
-<div class="st" style="display:block"><details><summary>Claude</summary><p>定位：文件、簡報、系統等專業工作。要付費方案。你的 Chrome 或雲端都行。無台灣在地串接。</p></details></div>
+<div class="st" style="display:block"><details open><summary>Meta Muse</summary><ul class="bl"><li><b>定位</b>：生活代辦，購物、訂位、盯票。</li><li>免費起跳。</li><li>在自己的雲端電腦跑，關 App 照跑，不用你的登入。</li><li>台灣在地串接 momo、PChome、蝦皮、長榮、Klook 等 11 家。</li><li><b>公司資料最要小心</b>：預設訓練、Meta 帳號生態。</li></ul></details></div>
+<div class="st" style="display:block"><details><summary>ChatGPT</summary><ul class="bl"><li><b>定位</b>：長時間追蹤任務加產出成品。</li><li>擴充功能免費能裝，常駐代理 Dots 要 Plus 以上。</li><li>雲端電腦或你的 Chrome 都行。</li><li>無台灣在地串接。</li><li>資料風險中等，照使用守則用。</li></ul></details></div>
+<div class="st" style="display:block"><details><summary>Claude</summary><ul class="bl"><li><b>定位</b>：文件、簡報、系統等專業工作。</li><li>要付費方案。</li><li>你的 Chrome 或雲端都行。</li><li>無台灣在地串接。</li></ul></details></div>
 </div>
 <p class="meta"><b>30 秒決定：</b>私人跑腿、查公開資訊，用 Muse（免費、手機就能交代）。平常就習慣 ChatGPT，用 ChatGPT 擴充功能（安裝見 Vol.1）。公司文件、公告、系統，用 Claude（安裝見 Vol.1）。</p>
 <p class="meta">資料來源（2026-12-10 查證）：104 職場力〈Meta Muse 台灣怎麼用？〉、品傳媒〈Muse 與 ChatGPT、Gemini、Claude 四大 AI 助理比較〉。</p>
