@@ -51,8 +51,7 @@ details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
 .foot{margin-top:28px;border-top:1.5px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);position:relative;z-index:1}.foot b{color:var(--acc);letter-spacing:2px}
 @media(max-width:480px){body{font-size:16px}.cmp{grid-template-columns:1fr}.btns .btn{padding:6px 11px}}
 @media print{@page{size:A4;margin:14mm}.circle,.btns,.cp .btn{display:none!important}body{background:#fff}.card,.cmp .a{box-shadow:none;border:1px solid var(--line)}details p{display:block}h2,.prog,.pt{break-after:avoid}.card,.cp,.cmp{break-inside:avoid}}
-.back{display:inline-block;margin:16px 0 0;font-weight:900;font-size:15px;color:var(--acc);text-decoration:none;position:relative;z-index:1}.backbtn{display:block;text-align:center;margin:18px 0 6px;padding:14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:16px;text-decoration:none;position:relative;z-index:1}</style></head><body class="ai"><div class="circle"></div><div class="wrap">
-<a class="back" href="../">← 全部筆記</a>
+.back{display:inline-block;margin:16px 0 0;font-weight:900;font-size:15px;color:var(--acc);text-decoration:none;position:relative;z-index:1}.backbtn{display:block;text-align:center;margin:18px 0 6px;padding:14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:16px;text-decoration:none;position:relative;z-index:1}</style></head><body class="ai"><div class="circle"></div><div class="wrap"><a class="back" href="../">← 全部筆記</a>
 <div class="top"><span class="tag">物業管理 AI 工具手冊 Vol.4</span><div class="btns"><button class="btn" id="pdf">存成 PDF</button></div></div>
 
 <h1>Siri AI 繁中<br><span class="hl">照著做就會</span></h1>
@@ -79,23 +78,27 @@ details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
 <div class="warn"><div class="ic g">✓</div><div><b>iCloud+ 200GB 起加倍</b><span>200GB 最高 2 倍（月繳 90 元）、2TB 最高 5 倍、6TB 最高 10 倍、12TB 最高 20 倍；免費與 50GB 為標準額度。倍數來自 Apple 支援文件，台灣價格是媒體依現行定價換算，以官方公告為準。</span></div></div>
 </div>
 
-<h2><i>04</i>實戰：複製就能用</h2>
-<p class="meta" style="margin:-6px 0 12px">貼上後，把【　】換成你自己的內容。句型改寫自影片示範，全部不含住戶個資。</p>
-<div class="cp"><span class="lab">01 會議撞期，自動找空檔</span><p id="p1">明天下午<span class="rep">【兩點】</span>的會議跟<span class="rep">【牙醫】</span>撞期了，幫我看看這週五下午哪個時段有空可以改約。</p><button class="btn" data-copy="p1">一鍵複製</button></div>
+<h2><i>04</i>實戰：4 大情境，複製就能用</h2>
+<p class="meta" style="margin:-6px 0 12px">依社區日常設計，貼上後把【　】換成你自己的內容。範例全用代號，不含住戶個資；能不能這樣下，以你手機實測為準。</p>
+<p class="meta" style="margin:6px 0 8px"><b>情境一｜現場拍照，先記一筆</b></p>
+<div class="cp"><span class="lab">01 照片＋文字存成備忘錄</span><p id="p1">把剛拍的照片，連同這句話存成一則備忘錄：<span class="rep">【B2 停車場東側】</span><span class="rep">【漏水】</span>，標題用今天日期。</p><button class="btn" data-copy="p1">一鍵複製</button></div>
 <div style="height:12px"></div>
-<div class="cp"><span class="lab">02 語音留言直接轉行程</span><p id="p2">讀取剛剛那通未接來電的語音留言，把裡面提到的<span class="rep">【廠商到場時間】</span>加到行事曆。</p><button class="btn" data-copy="p2">一鍵複製</button></div>
+<div class="cp"><span class="lab">02 設好追蹤提醒</span><p id="p2">提醒我<span class="rep">【週五下午】</span>追蹤<span class="rep">【B2 停車場東側漏水】</span>的修繕進度。</p><button class="btn" data-copy="p2">一鍵複製</button></div>
 <div style="height:12px"></div>
-<div class="cp"><span class="lab">03 報價單 PDF 直接抓總額</span><p id="p3">幫我找上個月<span class="rep">【王經理】</span>寄給我的報價單 PDF，直接念出裡面的總金額。</p><button class="btn" data-copy="p3">一鍵複製</button></div>
+<p class="meta" style="margin:6px 0 8px"><b>情境二｜事件經過排成時間線</b></p>
+<div class="cp"><span class="lab">03 訊息依時間順序整理</span><p id="p3">把今天跟<span class="rep">【電梯廠商】</span>的訊息，依時間順序整理成一份事件經過。</p><button class="btn" data-copy="p3">一鍵複製</button></div>
 <div style="height:12px"></div>
-<div class="cp"><span class="lab">04 出門前的複合提醒</span><p id="p4">提醒我明天早上<span class="rep">【八點】</span>出門帶雨傘，順便查一下現在開車去<span class="rep">【社區】</span>會不會塞車。</p><button class="btn" data-copy="p4">一鍵複製</button></div>
+<div class="cp"><span class="lab">04 濃縮成三行（先開好那則備忘錄）</span><p id="p4">把這份事件經過濃縮成三行，我要貼進<span class="rep">【交班紀錄】</span>。</p><button class="btn" data-copy="p4">一鍵複製</button></div>
 <div style="height:12px"></div>
-<div class="cp"><span class="lab">05 長篇資料一鍵轉清單（先開好那篇網頁）</span><p id="p5">把這篇網頁裡提到的<span class="rep">【颱風前準備物品】</span>，整理成一份清單存到備忘錄。</p><button class="btn" data-copy="p5">一鍵複製</button></div>
+<p class="meta" style="margin:6px 0 8px"><b>情境三｜會前整理</b></p>
+<div class="cp"><span class="lab">05 列出還沒回的</span><p id="p5">整理這週跟<span class="rep">【A 社區】</span>有關的信件和訊息，列出我還沒回的。</p><button class="btn" data-copy="p5">一鍵複製</button></div>
 <div style="height:12px"></div>
-<div class="cp"><span class="lab">06 下載區檔案快速歸檔</span><p id="p6">把「檔案」下載區裡這週存的<span class="rep">【簡報檔】</span>，全部移到 iCloud 的「<span class="rep">【管委會會議】</span>」資料夾。</p><button class="btn" data-copy="p6">一鍵複製</button></div>
+<div class="cp"><span class="lab">06 上次會議還沒完成的事</span><p id="p6">明天<span class="rep">【管委會會議】</span>前，列出上次會議提到、還沒完成的事項。</p><button class="btn" data-copy="p6">一鍵複製</button></div>
 <div style="height:12px"></div>
-<div class="cp"><span class="lab">07 批次清掉過期促銷信（範圍一定要寫死）</span><p id="p7">把信箱裡所有超過一個月沒開過的促銷廣告信全部刪除。</p><button class="btn" data-copy="p7">一鍵複製</button></div>
+<p class="meta" style="margin:6px 0 8px"><b>情境四｜交接清單</b></p>
+<div class="cp"><span class="lab">07 我答應過的事</span><p id="p7">把我這個月答應過<span class="rep">【廠商】</span>和<span class="rep">【委員】</span>的事，列成一份清單。</p><button class="btn" data-copy="p7">一鍵複製</button></div>
 <div style="height:12px"></div>
-<div class="cp"><span class="lab">08 照片自動建相簿</span><p id="p8">把我今天拍的<span class="rep">【公設巡檢】</span>照片，整理成一本叫「<span class="rep">【公設巡檢】</span>」的新相簿。</p><button class="btn" data-copy="p8">一鍵複製</button></div>
+<div class="cp"><span class="lab">08 依期限排序存檔（先開好清單）</span><p id="p8">把這份清單依<span class="rep">【期限】</span>排序，存成一則叫「<span class="rep">【交接清單】</span>」的備忘錄。</p><button class="btn" data-copy="p8">一鍵複製</button></div>
 <div style="height:12px"></div>
 
 <h2><i>05</i>常見問題</h2>
