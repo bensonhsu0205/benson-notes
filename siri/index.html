@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siri AI 繁中詳細操作｜物業管理 AI 工具手冊 Vol.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#17231D;--dim:#5B6761;--bg:#F6F1E7;--line:rgba(23,35,29,.14);--sans:'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:17px;-webkit-text-size-adjust:100%}
+/* 欄目配色：只換這一組。body 加 class="pm"（綠）或 class="ai"（金） */
+.pm{--acc:#2F6B4F;--hl:#BFE0C8;--pill:#DDEBDF;--circ:rgba(191,224,200,.6)}
+.ai{--acc:#8A5D0C;--hl:#F2D27A;--pill:#F3E3B5;--circ:rgba(242,210,122,.55)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 40px;position:relative}
+.circle{position:fixed;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:var(--circ);z-index:0;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 0;position:relative;z-index:1}
+.tag{display:inline-block;background:var(--pill);color:var(--acc);font-weight:900;font-size:16px;padding:8px 18px;border-radius:999px;letter-spacing:2px}
+.btns{display:flex;gap:8px}.btn{border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:900;font-size:14px;border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none}
+.btn:active{background:var(--ink);color:#fff}
+h1{font-weight:900;font-size:clamp(38px,9vw,54px);line-height:1.25;margin:26px 0 10px;position:relative;z-index:1}
+.hl{padding:0 4px;margin:0 -4px;background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%)}
+.lead{font-size:19px;font-weight:700;color:var(--dim);border-left:4px solid var(--acc);padding-left:14px;margin:8px 0 6px;position:relative;z-index:1}
+.meta{font-size:13.5px;color:var(--dim);margin-top:10px;position:relative;z-index:1}
+h2{font-weight:900;font-size:24px;color:var(--acc);margin:38px 0 14px;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+h2 i{font-style:normal;background:var(--acc);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px}
+.card{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(23,35,29,.08);padding:6px 22px;position:relative;z-index:1}
+.st{display:flex;gap:14px;padding:16px 0;border-bottom:1.5px dashed var(--line)}.st:last-child{border:0}
+.n{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.st b{font-size:18px;font-weight:900;display:block}.st span{font-size:15.5px;color:var(--dim)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+.cmp div{border-radius:18px;padding:14px 16px;font-size:15.5px}.cmp .b{background:#E9E4D9;color:var(--dim)}.cmp .a{background:#fff;box-shadow:0 8px 24px rgba(23,35,29,.08)}
+.cmp em{display:block;font-style:normal;font-weight:900;font-size:13px;letter-spacing:2px;margin-bottom:4px}.cmp .a em{color:var(--acc)}
+/* 勾選清單 */
+.prog{height:10px;border-radius:99px;background:rgba(23,35,29,.1);overflow:hidden;margin:2px 0 4px}.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .25s}
+.pt{font-size:13.5px;color:var(--dim);text-align:right;margin-bottom:6px;font-weight:700}
+.ck{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1.5px dashed var(--line);cursor:pointer}.ck:last-child{border:0}
+.ck input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2.5px solid var(--acc);border-radius:7px;flex-shrink:0;margin-top:2px;display:grid;place-content:center;cursor:pointer;background:#fff}
+.ck input:checked{background:var(--acc)}.ck input:checked::after{content:"✓";color:#fff;font-weight:900;font-size:17px;line-height:1}
+.ck b{font-size:17px;font-weight:900;display:block}.ck span{font-size:14.5px;color:var(--dim)}.ck input:checked~div b{text-decoration:line-through;opacity:.55}
+/* 一鍵複製 */
+.cp{background:var(--pill);border-radius:18px;padding:16px 18px;position:relative;z-index:1}
+.cp p{font-size:16px;line-height:1.8;font-weight:500;padding-right:4px}.cp .lab{font-size:13px;font-weight:900;color:var(--acc);letter-spacing:2px;margin-bottom:6px;display:block}
+.cp .btn{margin-top:12px;font-size:14px;background:#fff}.cp .btn.ok{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cp .rep{background:#fff;border-radius:6px;padding:0 5px;font-weight:700;color:var(--acc)}
+.warn{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1.5px dashed var(--line)}.warn:last-child{border:0}
+.ic{width:30px;height:30px;border-radius:50%;background:#D9483B;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}.ic.g{background:#2F9B6A}
+.warn b{font-weight:900;display:block;font-size:17px}.warn span{font-size:15px;color:var(--dim)}
+details{border-bottom:1.5px dashed var(--line);padding:4px 0}details:last-child{border:0}summary{cursor:pointer;font-weight:900;font-size:17px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::after{content:"＋";color:var(--acc);font-size:20px}details[open] summary::after{content:"－"}
+details p{font-size:15.5px;color:var(--dim);padding:0 0 14px}
+.shot{border:2px dashed var(--acc);border-radius:14px;padding:26px 14px;text-align:center;color:var(--acc);font-weight:700;font-size:14.5px;background:rgba(255,255,255,.5);margin:8px 0 14px}
+.ticket{border:2.5px dashed var(--acc);border-radius:18px;padding:16px 18px;text-align:center;background:#fff;position:relative;z-index:1}.ticket b{display:block;font-size:30px;letter-spacing:6px;color:var(--acc);font-weight:900}.ticket span{font-size:14px;color:var(--dim)}
+.cta{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(23,35,29,.08);padding:24px 22px;text-align:center;margin-top:40px;position:relative;z-index:1}
+.cta b{display:block;font-size:22px;font-weight:900;margin-bottom:6px;color:var(--acc)}.cta span{font-size:15px;color:var(--dim);font-weight:500}
+.foot{margin-top:28px;border-top:1.5px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;font-size:13.5px;color:var(--dim);position:relative;z-index:1}.foot b{color:var(--acc);letter-spacing:2px}
+@media(max-width:480px){body{font-size:16px}.cmp{grid-template-columns:1fr}.btns .btn{padding:6px 11px}}
+@media print{@page{size:A4;margin:14mm}.circle,.btns,.cp .btn{display:none!important}body{background:#fff}.card,.cmp .a{box-shadow:none;border:1px solid var(--line)}details p{display:block}h2,.prog,.pt{break-after:avoid}.card,.cp,.cmp{break-inside:avoid}}
+.back{display:inline-block;margin:16px 0 0;font-weight:900;font-size:15px;color:var(--acc);text-decoration:none;position:relative;z-index:1}.backbtn{display:block;text-align:center;margin:18px 0 6px;padding:14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:16px;text-decoration:none;position:relative;z-index:1}</style></head><body class="ai"><div class="circle"></div><div class="wrap">
+<a class="back" href="../">← 全部筆記</a>
+<div class="top"><span class="tag">物業管理 AI 工具手冊 Vol.4</span><div class="btns"><button class="btn" id="pdf">存成 PDF</button></div></div>
+
+<h1>Siri AI 繁中<br><span class="hl">照著做就會</span></h1>
+<p class="lead">從開通到第一次下指令，一步一步來</p>
+<p class="meta">iOS 27.3 正體中文 Siri AI｜查證日期 2026-12-16｜約 8 分鐘</p>
+
+<h2><i>01</i>一分鐘看懂</h2>
+<div class="cmp"><div class="b"><em>以前的 Siri</em>一句話，一件事：設鬧鐘、查天氣、打電話。</div><div class="a"><em>Siri AI</em>先讀你手機裡的郵件、照片、行事曆，再跨 App 把事情做完，聽得懂台式口語。</div></div>
+
+<h2><i>02</i>開通步驟</h2>
+<p class="meta" style="margin:-6px 0 12px">機型：iPhone 15 Pro 以上可用（16 系列、16e、17e、Air）；iPhone 15、15 Plus 不行；部分進階功能限 iPhone 17 Pro 以上；年滿 13 歲。實際以手機畫面為準。</p>
+<div class="card">
+<div class="st" style="display:block"><details open><summary>步驟 1　更新到 iOS 27.3</summary><p>「設定」→「一般」→「軟體更新」。更新前先備份重要資料。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 2　手機語言與 Siri 語言都設成繁中</summary><p>iPhone 語言選繁體中文，再到「設定」→「Siri」→「語言」選「國語－台灣」。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 3　確認 Apple Intelligence 已啟用</summary><p>沒有啟用的話，Siri AI 的選項不會出現。</p></details></div>
+<div class="st" style="display:block"><details><summary>步驟 4　打開「試用 Siri AI（Beta）」</summary><p>「設定」→「Siri」→ 打開「試用 Siri AI（Beta）」，完成語音與隱私設定。</p><div class="shot">📷 截圖位置：設定 → Siri 畫面（請提供畫面）</div></details></div>
+<div class="st" style="display:block"><details><summary>步驟 5　等模型下載，看到「Beta 版」就完成</summary><p>保持 Wi-Fi 與足夠電量。Siri 設定頁的 Siri 標誌旁出現「Beta 版」，就是新版 Siri AI。剛更新微溫、比較耗電是正常的，Siri 在背景替郵件、照片、檔案建立索引。</p></details></div>
+</div>
+
+<h2><i>03</i>每日額度怎麼算</h2>
+<div class="card">
+<div class="warn"><div class="ic g">✓</div><div><b>不計額度</b><span>設鬧鐘、設計時器、傳簡單訊息這類一句話指令，額度用完照常可用。</span></div></div>
+<div class="warn"><div class="ic">!</div><div><b>計入額度（每台裝置每天）</b><span>讀個人資料的多步驟 Siri AI 請求、照片清除與延伸、影像樂園、捷徑的雲端 AI。用完等隔天重置。</span></div></div>
+<div class="warn"><div class="ic g">✓</div><div><b>iCloud+ 200GB 起加倍</b><span>200GB 最高 2 倍（月繳 90 元）、2TB 最高 5 倍、6TB 最高 10 倍、12TB 最高 20 倍；免費與 50GB 為標準額度。倍數來自 Apple 支援文件，台灣價格是媒體依現行定價換算，以官方公告為準。</span></div></div>
+</div>
+
+<h2><i>04</i>實戰：複製就能用</h2>
+<p class="meta" style="margin:-6px 0 12px">貼上後，把【　】換成你自己的內容。句型改寫自影片示範，全部不含住戶個資。</p>
+<div class="cp"><span class="lab">01 會議撞期，自動找空檔</span><p id="p1">明天下午<span class="rep">【兩點】</span>的會議跟<span class="rep">【牙醫】</span>撞期了，幫我看看這週五下午哪個時段有空可以改約。</p><button class="btn" data-copy="p1">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">02 語音留言直接轉行程</span><p id="p2">讀取剛剛那通未接來電的語音留言，把裡面提到的<span class="rep">【廠商到場時間】</span>加到行事曆。</p><button class="btn" data-copy="p2">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">03 報價單 PDF 直接抓總額</span><p id="p3">幫我找上個月<span class="rep">【王經理】</span>寄給我的報價單 PDF，直接念出裡面的總金額。</p><button class="btn" data-copy="p3">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">04 出門前的複合提醒</span><p id="p4">提醒我明天早上<span class="rep">【八點】</span>出門帶雨傘，順便查一下現在開車去<span class="rep">【社區】</span>會不會塞車。</p><button class="btn" data-copy="p4">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">05 長篇資料一鍵轉清單（先開好那篇網頁）</span><p id="p5">把這篇網頁裡提到的<span class="rep">【颱風前準備物品】</span>，整理成一份清單存到備忘錄。</p><button class="btn" data-copy="p5">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">06 下載區檔案快速歸檔</span><p id="p6">把「檔案」下載區裡這週存的<span class="rep">【簡報檔】</span>，全部移到 iCloud 的「<span class="rep">【管委會會議】</span>」資料夾。</p><button class="btn" data-copy="p6">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">07 批次清掉過期促銷信（範圍一定要寫死）</span><p id="p7">把信箱裡所有超過一個月沒開過的促銷廣告信全部刪除。</p><button class="btn" data-copy="p7">一鍵複製</button></div>
+<div style="height:12px"></div>
+<div class="cp"><span class="lab">08 照片自動建相簿</span><p id="p8">把我今天拍的<span class="rep">【公設巡檢】</span>照片，整理成一本叫「<span class="rep">【公設巡檢】</span>」的新相簿。</p><button class="btn" data-copy="p8">一鍵複製</button></div>
+<div style="height:12px"></div>
+
+<h2><i>05</i>常見問題</h2>
+<div class="card">
+<details><summary>設定裡找不到「試用 Siri AI」？</summary><p>依序檢查：機型是否支援、是否已更新 iOS 27.3、手機語言與 Siri 語言是否設成繁中（國語－台灣）、Apple Intelligence 是否已啟用、所在地區（歐盟與中國不提供）。</p></details>
+<details><summary>找出來的照片或檔案不齊全？</summary><p>會發生。媒體實測要它找 5 張照片，三次都只回 2 張。重要的結果自己再對一次。</p></details>
+<details><summary>第三方 App 的資料它讀不到？</summary><p>第三方 App 的資料要同步到 Spotlight 索引，Siri 才讀得到。</p></details>
+<details><summary>額度用完了怎麼辦？</summary><p>等隔天重置，或升級 iCloud+（200GB 以上）。具體每日次數 Apple 沒有公布。</p></details>
+</div>
+
+<h2><i>06</i>物業人使用守則</h2>
+<p class="meta" style="margin:-6px 0 12px">寶哥實戰建議，不是 Apple 規定。</p>
+<div class="card">
+<div class="warn"><div class="ic">1</div><div><b>住戶個資不叫 Siri 整理、轉傳</b><span>姓名、電話、車牌、戶號。要練手，先用不含個資的情境。</span></div></div>
+<div class="warn"><div class="ic">2</div><div><b>對外的訊息、郵件，先看草稿再送</b><span>傳給委員、廠商、住戶的內容，你確認過才算數。</span></div></div>
+<div class="warn"><div class="ic">3</div><div><b>刪除類指令，先限定範圍再下</b><span>「超過一個月沒開的促銷信」可以；「清掉舊信」太寬，會刪到公務信。</span></div></div>
+<div class="warn"><div class="ic">4</div><div><b>底價、薪資、財報類信件，不叫它念、不叫它轉</b><span>這類資料留在原本的系統，自己看。</span></div></div>
+<div class="warn"><div class="ic">5</div><div><b>找出來的結果，重要的自己再對一次</b><span>決定權永遠在你，AI 只幫你加速。</span></div></div>
+</div>
+
+<h2><i>07</i>完成檢查清單</h2>
+<div class="prog"><i id="bar"></i></div><div class="pt" id="pt"></div>
+<div class="card">
+<label class="ck"><input type="checkbox"><div><b>機型與語言確認完成</b><span>機型支援、手機語言與 Siri 語言都是繁中。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>已打開試用 Siri AI（Beta）</b><span>Siri 標誌旁看到「Beta 版」。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>已試跑一個不含個資的指令</b><span>先用撞期、出門提醒或轉清單。</span></div></label>
+<label class="ck"><input type="checkbox"><div><b>已看過五條使用守則</b><span>特別是刪除類指令要限定範圍。</span></div></label>
+</div>
+
+<h2><i>08</i>資料來源</h2>
+<div class="card" style="padding:14px 22px;font-size:14px;color:var(--dim)">
+Apple 支援文件〈Learn about iCloud+ with Apple Intelligence and Siri AI〉（support.apple.com/en-ca/127901）<br>
+INSIDE〈繁中 Siri AI 實測〉、INSIDE〈Siri AI 每日額度〉、9to5Mac〈Siri AI requirements〉〈iOS 27.3 新語言〉、瘋先生 Mr.Mad〈iOS 27.3 重點〉<br>
+YouTube 許博-輕鬆學〈iOS 27.3 繁中 Siri AI 20 個生活指令〉（2026-12-15）
+</div>
+
+<div class="cta"><b>收藏起來，開通時照著做</b><span>留言問寶哥｜追蹤看更多 AI 工具手冊</span></div>
+<div class="foot"><span>寶哥說物業管理小常識｜AI 工具手冊</span><b>@bensonhsu0205</b></div>
+</div><script>
+(function(){
+var key='bh-'+location.pathname, st={};
+try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+var cks=[].slice.call(document.querySelectorAll('.ck input')), bar=document.getElementById('bar'), pt=document.getElementById('pt');
+function upd(){var d=cks.filter(function(c){return c.checked}).length;if(bar){bar.style.width=(cks.length?d/cks.length*100:0)+'%'}if(pt){pt.textContent='已完成 '+d+' / '+cks.length}}
+cks.forEach(function(c,i){c.checked=!!st[i];c.addEventListener('change',function(){st[i]=c.checked;try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}upd()})});upd();
+[].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
+ var t=document.getElementById(b.getAttribute('data-copy')).innerText.trim();
+ function ok(){var o=b.textContent;b.textContent='已複製 ✓';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+ function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}})});
+var pb=document.getElementById('pdf');if(pb){pb.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=true});window.print()})}
+})();
+</script>
+<script>addEventListener('keydown',function(e){var t=(e.target.tagName||'').toLowerCase();if(t==='input'||t==='textarea')return;if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen&&document.exitFullscreen();}}});</script>
+<script src="../assets/counter.js"></script></body></html>
